@@ -1,5 +1,14 @@
 # Release Notes
 
+## v1.1.33
+GH#1336 — bind the `source_content` slot on the `format-conversion` step, which could not run.
+
+The step read `{{step.context.source_content}}` and the workflow supplied nothing, so the slot was unbound and the step failed rather than degrading — K-073 revoked the `default_from_previous` fallback that used to supply it silently.
+
+It now binds **Structured Data Extraction**, the step immediately before it, which is exactly what the positional fallback resolved to. **So this restores the behaviour the step always had**, stated explicitly rather than inferred from position: a reorder can no longer feed it the wrong artefact.
+
+Why it was missed: the pin for this dependency was advanced to the version that requires the binding in the same change that did not add it. The two halves of that migration were done by different passes, and nothing checked the pair (GH#1339).
+
 ## v1.1.32
 GH#1100 consumer wave (batch 3) — declare the data flow this workflow was resolving positionally.
 

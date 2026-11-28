@@ -81,6 +81,10 @@ execution:
     context:
       target_format: "markdown"
     output: { name: "formatted_response", type: "text" }
+    bindings:
+      source_content:
+        from_step: "Structured Data Extraction"
+        field: output
   - skill: "pii-masking"
     prompt: "pii-masking"
     step_type: "content"
